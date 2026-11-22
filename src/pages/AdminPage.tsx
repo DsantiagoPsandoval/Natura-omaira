@@ -71,6 +71,7 @@ export const AdminPage: React.FC = () => {
     deleteBanner,
     updateOrderStatus,
     updateStoreSettings,
+    resetDemoCatalogToDefaults,
   } = useStore();
 
   // Login Form States
@@ -371,6 +372,17 @@ export const AdminPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              resetDemoCatalogToDefaults();
+              showToast('Catálogo y precios recargados desde el archivo initialCatalog.ts');
+            }}
+            className="px-4 py-2 rounded-full text-xs font-semibold bg-beige/70 border border-beige-dark text-coffee hover:bg-beige"
+            title="Si cambiaste precios o productos en el archivo src/data/initialCatalog.ts, haz clic aquí para recargarlos"
+          >
+            Recargar desde archivo del catálogo
+          </button>
           <Link
             to="/"
             className="px-4 py-2 rounded-full text-xs font-semibold bg-cream border border-beige-dark text-coffee hover:bg-beige"

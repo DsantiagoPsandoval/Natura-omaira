@@ -26,7 +26,6 @@ import {
   normalizeColombianPhone,
   sanitizeText,
 } from '../utils/securityAndFormat';
-import { isSupabaseConfigured, supabase } from '../services/supabaseClient';
 
 interface StoreContextType {
   products: Product[];
@@ -91,7 +90,7 @@ const STORAGE_KEYS = {
 };
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // 1. Products state
+  // 1. Products state (Loaded from src/data/initialCatalog.ts + local overrides)
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
@@ -224,7 +223,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [cart]);
 
-  // Sync Catalog, Settings, Orders, Audit Logs
+  // Sync Catalog, Settings, Orders, Audit Logs locally
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
@@ -278,8 +277,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   /**
    * Authoritative Price & Cart Validation Engine
-   * Never trusts client-supplied prices: always resolves current product from DB/Catalog
-   * and verifies promotion validity dates and stock.
+   * Resolves current product from official catalog and verifies promotion validity dates and stock.
    */
   const validatedCart = useMemo(() => {
     const items: ValidatedCartItem[] = [];
@@ -393,11 +391,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   /**
-   * Authoritative Server/Service Order Creation
-   * Re-computes all totals from authoritative catalog, sanitizes inputs,
-   * prevents duplicate rapid submissions, and sets strict initial payment states:
-   * - Transferencia bancaria -> "Pendiente de pago" (paymentVerified: false)
-   * - Contraentrega -> "Pendiente de confirmación" (paymentVerified: false)
+   * Order Creation & Validation Service (100% Database-Free, Direct to WhatsApp + Local History)
    */
   const createValidatedOrder = async (
     rawCustomer: CustomerData,
@@ -493,7 +487,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       shippingCost: validatedCart.shippingCost,
       total: validatedCart.total,
       paymentMethod,
-      paymentVerified: false, // Rule: Never mark transfers or orders as automatically paid
+      paymentVerified: false,
       status: initialStatus,
       estimatedDeliveryText: `Entre ${settings.shipping.estimatedDaysMin} y ${settings.shipping.estimatedDaysMax} días calendario desde la confirmación de la compra.`,
       adminNotes: '',
@@ -501,7 +495,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {
           status: 'Pedido recibido',
           timestamp: nowIso,
-          note: 'Pedido registrado desde la tienda virtual.',
+          note: 'Pedido generado desde la tienda virtual.',
           updatedBy: 'Sistema',
         },
         {
@@ -516,34 +510,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       ],
       whatsappSent: false,
     };
-
-    // If Supabase is configured, also persist to PostgreSQL
-    if (isSupabaseConfigured && supabase) {
-      try {
-        await supabase.from('orders').insert({
-          id: newOrder.id,
-          created_at: newOrder.createdAt,
-          updated_at: newOrder.updatedAt,
-          customer_phone_normalized: normalizeColombianPhone(sanitizedCustomer.phone),
-          customer_json: newOrder.customer,
-          items_json: newOrder.items,
-          subtotal_regular: newOrder.subtotalRegular,
-          total_discount: newOrder.totalDiscount,
-          subtotal_final: newOrder.subtotalFinal,
-          shipping_cost: newOrder.shippingCost,
-          total: newOrder.total,
-          payment_method: newOrder.paymentMethod,
-          payment_verified: false,
-          status: newOrder.status,
-          estimated_delivery_text: newOrder.estimatedDeliveryText,
-          admin_notes: '',
-          status_history: newOrder.statusHistory,
-          whatsapp_sent: false,
-        });
-      } catch {
-        // Fallback to local persistence smoothly
-      }
-    }
 
     setOrders((prev) => [newOrder, ...prev]);
 
@@ -577,9 +543,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   /**
-   * Privacy-preserving Order Tracking:
-   * Requires both the exact Order ID AND the associated phone number.
-   * Never leaks other customers' orders.
+   * Privacy-preserving Order Tracking (Requires Order ID + Phone)
    */
   const trackOrderByIdAndPhone = async (
     rawOrderId: string,
@@ -613,7 +577,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return {
         found: false,
         error:
-          'No encontramos ningún pedido que coincida con ese número de pedido y teléfono. Verifica los datos e intenta nuevamente.',
+          'No encontramos ningún pedido que coincida con ese número de pedido y teléfono. Verifica los datos o consulta directamente por WhatsApp.',
       };
     }
 
@@ -621,7 +585,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   /**
-   * Administrative Authentication (Supports Supabase Auth + local environment PIN/credentials)
+   * Administrative Authentication (100% Local, no external DB required)
    */
   const loginAdmin = async (
     email: string,
@@ -637,25 +601,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const cleanEmail = sanitizeText(email, 120).toLowerCase();
 
-    if (isSupabaseConfigured && supabase) {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: cleanEmail,
-        password: passwordOrPin,
-      });
-      if (!error && data.user) {
-        const sessionObj = {
-          email: data.user.email || cleanEmail,
-          expiresAt: Date.now() + 8 * 60 * 60 * 1000,
-        };
-        sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, JSON.stringify(sessionObj));
-        setIsAdminAuthenticated(true);
-        setAdminEmail(sessionObj.email);
-        appendAuditLog('LOGIN_ADMIN', `Inicio de sesión administrativo exitoso (${sessionObj.email}).`, sessionObj.email);
-        return { success: true };
-      }
-    }
-
-    // Local administrative authentication (configurable via VITE_ADMIN_EMAIL / VITE_ADMIN_PASSWORD or default initial access)
     const expectedEmail = (
       (import.meta.env.VITE_ADMIN_EMAIL as string) || 'admin@naturaomaira.co'
     ).toLowerCase();
@@ -682,16 +627,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const logoutAdmin = async () => {
-    if (isSupabaseConfigured && supabase) {
-      await supabase.auth.signOut();
-    }
     appendAuditLog('LOGOUT_ADMIN', 'Cierre de sesión administrativo.');
     sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
     setIsAdminAuthenticated(false);
     setAdminEmail(null);
   };
 
-  // Administrative CRUD actions (Protected by isAdminAuthenticated check)
+  // Administrative CRUD actions
   const saveProduct = async (product: Product, isNewProduct: boolean) => {
     if (!isAdminAuthenticated) throw new Error('Acceso no autorizado');
 
@@ -808,9 +750,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const resetDemoCatalogToDefaults = () => {
     if (!isAdminAuthenticated) return;
+    localStorage.removeItem(STORAGE_KEYS.PRODUCTS);
+    localStorage.removeItem(STORAGE_KEYS.BANNERS);
+    localStorage.removeItem(STORAGE_KEYS.SETTINGS);
     setProducts(INITIAL_PRODUCTS);
     setBanners(INITIAL_BANNERS);
-    appendAuditLog('RESTAURAR_CATALOGO', 'Catálogo y banners restaurados a los valores base.');
+    setSettings(INITIAL_SETTINGS);
+    appendAuditLog('RESTAURAR_CATALOGO', 'Catálogo y configuración recargados desde src/data/initialCatalog.ts.');
   };
 
   return (
