@@ -286,20 +286,40 @@ export const Header: React.FC<HeaderProps> = ({ onQuickSearch }) => {
             </li>
 
             <li>
-              <a
-                href="/#preguntas-frecuentes"
+              <button
+                type="button"
+                onClick={() => {
+                  if (location.pathname !== '/') {
+                    navigate('/');
+                    setTimeout(() => {
+                      document.getElementById('preguntas-frecuentes')?.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                  } else {
+                    document.getElementById('preguntas-frecuentes')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
                 className="px-3 py-1.5 rounded-full hover:bg-rose-pastel/50 transition-colors inline-block"
               >
                 Preguntas frecuentes
-              </a>
+              </button>
             </li>
             <li>
-              <a
-                href="/#contacto"
+              <button
+                type="button"
+                onClick={() => {
+                  if (location.pathname !== '/') {
+                    navigate('/');
+                    setTimeout(() => {
+                      document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                  } else {
+                    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
                 className="px-3 py-1.5 rounded-full hover:bg-rose-pastel/50 transition-colors inline-block"
               >
                 Contacto
-              </a>
+              </button>
             </li>
           </ul>
         </div>
@@ -361,21 +381,41 @@ export const Header: React.FC<HeaderProps> = ({ onQuickSearch }) => {
                 <PackageSearch className="w-4 h-4 text-rose-deep" />
                 Consultar estado de mi pedido
               </Link>
-              <a
-                href="/#preguntas-frecuentes"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-xl font-medium text-coffee hover:bg-cream"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  if (location.pathname !== '/') {
+                    navigate('/');
+                    setTimeout(() => {
+                      document.getElementById('preguntas-frecuentes')?.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                  } else {
+                    document.getElementById('preguntas-frecuentes')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                className="w-full text-left block px-3 py-2.5 rounded-xl font-medium text-coffee hover:bg-cream"
               >
                 Preguntas frecuentes
-              </a>
-              <a
-                href="/#contacto"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-xl font-medium text-coffee hover:bg-cream"
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  if (location.pathname !== '/') {
+                    navigate('/');
+                    setTimeout(() => {
+                      document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                  } else {
+                    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                className="w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl font-medium text-coffee hover:bg-cream"
               >
                 <Phone className="w-4 h-4 text-sage-dark" />
                 Contacto y atención personalizada
-              </a>
+              </button>
               <Link
                 to="/admin"
                 onClick={() => setMobileMenuOpen(false)}
