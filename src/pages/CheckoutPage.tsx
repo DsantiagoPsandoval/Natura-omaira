@@ -920,29 +920,45 @@ export const CheckoutPage: React.FC = () => {
                   className="mt-1 rounded text-coffee focus:ring-rose-accent"
                 />
                 <span className="text-coffee leading-relaxed">
-                  <strong>Autorización obligatoria (Ley 1581 de 2012):</strong> Declaro que he leído y acepto de manera libre, previa, expresa e informada la{' '}
+                  <strong>Autorización previa e informada (Ley 1581 de 2012):</strong> Autorizo de manera libre, previa, expresa e informada el tratamiento de mis datos personales conforme a la{' '}
+                  <Link
+                    to="/politicas/tratamiento-de-datos"
+                    target="_blank"
+                    className="text-rose-deep font-bold underline"
+                  >
+                    Política de Tratamiento de Datos Personales
+                  </Link>{' '}
+                  y la{' '}
                   <Link
                     to="/politicas/privacidad"
                     target="_blank"
                     className="text-rose-deep font-bold underline"
                   >
-                    Política de Privacidad y Tratamiento de Datos Personales
+                    Política de Privacidad
                   </Link>
-                  , los{' '}
+                  , y declaro conocer los{' '}
                   <Link
                     to="/politicas/terminos"
                     target="_blank"
                     className="text-rose-deep font-bold underline"
                   >
                     Términos y Condiciones
+                  </Link>
+                  ,{' '}
+                  <Link
+                    to="/politicas/cambios-y-garantias"
+                    target="_blank"
+                    className="text-rose-deep font-bold underline"
+                  >
+                    Cambios y Devoluciones
                   </Link>{' '}
-                  y la{' '}
+                  y{' '}
                   <Link
                     to="/politicas/envios"
                     target="_blank"
                     className="text-rose-deep font-bold underline"
                   >
-                    Política de Envíos y Entregas
+                    Envíos y Entregas
                   </Link>{' '}
                   para la gestión y despacho de mi pedido. <span className="text-rose-deep">*</span>
                 </span>
@@ -1080,11 +1096,29 @@ export const CheckoutPage: React.FC = () => {
               </span>
             </button>
 
-            <div className="flex items-center justify-center gap-2 text-[11px] text-coffee-light text-center">
-              <ShieldCheck className="w-4 h-4 text-sage-dark shrink-0" />
-              <span>
-                Precios validados en Pesos Colombianos (COP). Tus datos están protegidos.
-              </span>
+            <div className="space-y-2 text-[11px] text-coffee-light text-center">
+              <div className="flex items-center justify-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-sage-dark shrink-0" />
+                <span>
+                  Precios validados en Pesos Colombianos (COP). Tus datos están protegidos conforme a la Ley 1581 de 2012.
+                </span>
+              </div>
+              <p>
+                Consulta la{' '}
+                <Link to="/politicas/informacion-vendedor" className="text-rose-deep underline font-semibold">
+                  Información del vendedor
+                </Link>{' '}
+                o el portal de la{' '}
+                <a
+                  href="https://www.sic.gov.co/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-rose-deep underline font-semibold"
+                >
+                  Superintendencia de Industria y Comercio (SIC)
+                </a>
+                .
+              </p>
             </div>
           </div>
         </div>

@@ -1437,7 +1437,7 @@ export const FAQ_ITEMS = [
   {
     question: '¿Cómo puedo cancelar un pedido?',
     answer:
-      'Si tu pedido aún no ha sido despachado por la transportadora, puedes solicitar la cancelación inmediata escribiendo a nuestra línea de WhatsApp e indicando tu número de pedido. Si ya fue entregado, aplican las condiciones legales del Derecho de Retracto (Ley 1480 de 2011) para productos de uso personal no abiertos ni alterados en su sello de seguridad.',
+      'Si tu pedido aún no ha sido despachado por la transportadora, puedes solicitar la cancelación sin penalidad escribiendo a nuestra línea de WhatsApp e indicando tu número de pedido. Si ya fue entregado, aplican las condiciones del Derecho de Retracto y la Garantía Legal previstos en el Estatuto del Consumidor (Ley 1480 de 2011), según se detalla en nuestra Política de Cambios, Devoluciones y Garantías.',
   },
   {
     question: '¿Qué hago si recibo un producto defectuoso o diferente al solicitado?',

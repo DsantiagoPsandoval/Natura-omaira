@@ -11,6 +11,8 @@ import {
   Heart,
   FileText,
   CreditCard,
+  ExternalLink,
+  Scale,
 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { CATEGORIES } from '../../data/initialCatalog';
@@ -206,31 +208,31 @@ export const Footer: React.FC = () => {
           <div>
             <h4 className="font-serif text-lg font-bold text-white mb-4 flex items-center gap-1.5">
               <FileText className="w-4 h-4 text-rose-pastel" />
-              Políticas Legales
+              Información Legal
             </h4>
             <ul className="space-y-2.5 text-xs text-beige">
-              <li>
-                <Link
-                  to="/politicas/privacidad"
-                  className="hover:text-rose-pastel transition-colors block"
-                >
-                  Política de Privacidad y Tratamiento de Datos (Ley 1581/2012)
-                </Link>
-              </li>
               <li>
                 <Link
                   to="/politicas/terminos"
                   className="hover:text-rose-pastel transition-colors block"
                 >
-                  Términos y Condiciones (Ley 1480/2011)
+                  Términos y condiciones
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/politicas/envios"
+                  to="/politicas/tratamiento-de-datos"
                   className="hover:text-rose-pastel transition-colors block"
                 >
-                  Política de Envíos y Entregas (5 a 9 días)
+                  Tratamiento de datos personales
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/politicas/privacidad"
+                  className="hover:text-rose-pastel transition-colors block"
+                >
+                  Política de privacidad
                 </Link>
               </li>
               <li>
@@ -238,34 +240,57 @@ export const Footer: React.FC = () => {
                   to="/politicas/cambios-y-garantias"
                   className="hover:text-rose-pastel transition-colors block"
                 >
-                  Política de Cambios, Devoluciones y Garantías
+                  Cambios y devoluciones
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/politicas/pagos"
+                  to="/politicas/envios"
                   className="hover:text-rose-pastel transition-colors block"
                 >
-                  Política de Pagos (Contraentrega y Transferencia)
+                  Envíos y entregas
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/politicas/cookies"
+                  to="/politicas/promociones"
                   className="hover:text-rose-pastel transition-colors block"
                 >
-                  Política de Cookies
+                  Promociones
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/politicas/informacion-vendedor"
+                  className="hover:text-rose-pastel transition-colors block"
+                >
+                  Información del vendedor
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Mandatory Visible Independent Seller Disclaimer */}
-        <div className="bg-coffee-dark/80 border border-coffee-light/40 rounded-2xl p-4 sm:p-5 mb-8 text-center">
-          <p className="text-xs sm:text-sm text-rose-pastel font-medium leading-relaxed">
-            &ldquo;Esta es una tienda de venta independiente de productos Natura. No constituye la tienda oficial de Natura ni implica una afiliación corporativa, salvo autorización expresa&rdquo;.
+        {/* Mandatory Visible Independent Seller & Natura Brand Disclaimer + SIC Link */}
+        <div className="bg-coffee-dark/80 border border-coffee-light/40 rounded-2xl p-4 sm:p-5 mb-8 space-y-3 text-center">
+          <p className="text-xs sm:text-sm text-rose-pastel font-medium leading-relaxed max-w-4xl mx-auto">
+            &ldquo;Natura Omaira es una tienda independiente dedicada a la comercialización de productos de la marca Natura. No constituye la tienda oficial de Natura ni implica representación directa de Natura Cosméticos. Las marcas, nombres comerciales y logotipos pertenecen a sus respectivos titulares.&rdquo;
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2 border-t border-coffee-light/20 text-xs text-beige">
+            <span className="inline-flex items-center gap-1.5">
+              <Scale className="w-3.5 h-3.5 text-sage-light" />
+              Protección al consumidor en Colombia:
+            </span>
+            <a
+              href="https://www.sic.gov.co/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-rose-pastel hover:text-white font-semibold underline transition-colors"
+            >
+              Superintendencia de Industria y Comercio (SIC) — www.sic.gov.co
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
 
         {/* Bottom Copyright */}
