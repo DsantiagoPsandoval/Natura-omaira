@@ -72,20 +72,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </Link>
 
         {/* Badges Top Left */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+        <div className="absolute top-3 left-3 flex flex-col gap-1.5 max-w-[70%]">
           {discountPercent > 0 && (
-            <span className="inline-flex items-center gap-1 bg-rose-deep text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+            <span className="inline-flex items-center gap-1 bg-rose-deep text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm w-fit">
               <Sparkles className="w-3 h-3" />
-              -{discountPercent}%
+              -{discountPercent}% OFF
             </span>
           )}
-          {product.promoLabel && discountPercent > 0 && (
-            <span className="bg-white/95 backdrop-blur-sm text-coffee text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-beige-dark shadow-sm">
+          {product.promoLabel && (
+            <span className="bg-white/95 backdrop-blur-sm text-coffee text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-beige-dark shadow-sm w-fit">
               {product.promoLabel}
             </span>
           )}
           {product.isNew && (
-            <span className="bg-sage-dark text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+            <span className="bg-sage-dark text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm w-fit">
               Novedad
             </span>
           )}

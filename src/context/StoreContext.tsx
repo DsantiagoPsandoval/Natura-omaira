@@ -90,13 +90,17 @@ const STORAGE_KEYS = {
 };
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // 1. Products state (Loaded from src/data/initialCatalog.ts + local overrides)
+  // 1. Products state (Loaded from src/data/initialCatalog.ts + local overrides, merging any new catalog additions)
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const existingIds = new Set(parsed.map((p: Product) => p.id));
+          const missingInitial = INITIAL_PRODUCTS.filter((p) => !existingIds.has(p.id));
+          return missingInitial.length > 0 ? [...parsed, ...missingInitial] : parsed;
+        }
       }
     } catch {
       // Fallback to INITIAL_PRODUCTS

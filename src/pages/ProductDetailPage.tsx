@@ -127,12 +127,19 @@ export const ProductDetailPage: React.FC = () => {
               alt={product.name}
               className="w-full h-full object-cover"
             />
-            {discountPercent > 0 && (
-              <span className="absolute top-4 left-4 bg-rose-deep text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5" />
-                -{discountPercent}% DESCUENTO
-              </span>
-            )}
+            <div className="absolute top-4 left-4 flex flex-col gap-2">
+              {discountPercent > 0 && (
+                <span className="bg-rose-deep text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1 w-fit">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  -{discountPercent}% OFF
+                </span>
+              )}
+              {product.promoLabel && (
+                <span className="bg-white/95 backdrop-blur-sm text-coffee text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-beige-dark shadow-sm w-fit">
+                  {product.promoLabel}
+                </span>
+              )}
+            </div>
           </div>
 
           {product.images.length > 1 && (
