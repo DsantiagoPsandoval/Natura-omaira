@@ -369,7 +369,7 @@ export const HomePage: React.FC = () => {
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-soft-lg border-4 border-white bg-beige relative">
                   <img
-                    src={`${import.meta.env.BASE_URL}images/catalog/perfume-ilia-secreto-50ml.jpg`}
+                    src={`${import.meta.env.BASE_URL}images/catalog/perfumeria/perfume-ilia-secreto-50ml.jpg`}
                     alt="Eau de Parfum Ilía Secreto — Perfumería Natura en Colombia"
                     className="w-full h-full object-cover"
                   />
@@ -387,7 +387,7 @@ export const HomePage: React.FC = () => {
                 {/* Floating Secondary Card 1 */}
                 <div className="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-soft-lg border border-beige-dark absolute -bottom-5 -left-6 max-w-[230px] animate-float">
                   <img
-                    src={`${import.meta.env.BASE_URL}images/catalog/tododia-rutina-mora-durazno.jpg`}
+                    src={`${import.meta.env.BASE_URL}images/catalog/cuidados-corporales/tododia-rutina-mora-durazno.jpg`}
                     alt="Cuidado corporal Natura Tododia"
                     className="w-12 h-12 rounded-xl object-cover shrink-0"
                   />

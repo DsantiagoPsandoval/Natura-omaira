@@ -104,13 +104,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             const hasLegacyUnsplash =
               Array.isArray(p.images) &&
               p.images.some((img) => typeof img === 'string' && img.includes('images.unsplash.com'));
-            const hasRelativeCatalogImg =
+            const hasOutdatedCatalogImg =
               Array.isArray(p.images) &&
-              p.images.some((img) => typeof img === 'string' && img.startsWith('./images/catalog/'));
+              p.images.some(
+                (img) =>
+                  typeof img === 'string' &&
+                  (img.startsWith('./images/catalog/') ||
+                    /images\/catalog\/[^/]+\.jpg$/i.test(img))
+              );
             if (hasLegacyUnsplash) {
               return { ...p, images: init.images, isFeatured: init.isFeatured };
             }
-            if (hasRelativeCatalogImg) {
+            if (hasOutdatedCatalogImg) {
               return { ...p, images: init.images };
             }
             return p;
@@ -136,7 +141,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const initialById = new Map(INITIAL_BANNERS.map((b) => [b.id, b]));
           return parsed.map((b: PromotionalBanner) => {
             const init = initialById.get(b.id);
-            if (init && typeof b.image === 'string' && b.image.includes('images.unsplash.com')) {
+            if (
+              init &&
+              typeof b.image === 'string' &&
+              (b.image.includes('images.unsplash.com') ||
+                /images\/catalog\/[^/]+\.jpg$/i.test(b.image))
+            ) {
               return { ...b, image: init.image };
             }
             return b;

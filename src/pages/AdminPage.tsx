@@ -335,7 +335,7 @@ export const AdminPage: React.FC = () => {
               Contraseña: <code className="font-mono text-coffee">NaturaOmaira2026!</code>
             </p>
             <p className="text-[10px] pt-1">
-              (Configurables en variables de entorno <code>VITE_ADMIN_EMAIL</code> / <code>VITE_ADMIN_PASSWORD</code> o mediante Supabase Auth).
+              (Configurables en variables de entorno <code>VITE_ADMIN_EMAIL</code> / <code>VITE_ADMIN_PASSWORD</code>. Tienda estática sin base de datos externa).
             </p>
           </div>
 
@@ -374,6 +374,28 @@ export const AdminPage: React.FC = () => {
           <button
             type="button"
             onClick={() => {
+              const payload = JSON.stringify(
+                { exportedAt: new Date().toISOString(), products, banners, settings },
+                null,
+                2
+              );
+              const blob = new Blob([payload], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const link = document.createElement('a');
+              link.href = url;
+              link.download = 'natura-omaira-catalogo.json';
+              link.click();
+              URL.revokeObjectURL(url);
+              showToast('Catálogo exportado en formato JSON para respaldo o actualización estática.');
+            }}
+            className="px-4 py-2 rounded-full text-xs font-semibold bg-sage-light/70 border border-sage/40 text-coffee hover:bg-sage-light"
+            title="Descarga un respaldo JSON de tus productos, banners y configuración"
+          >
+            Exportar catálogo JSON
+          </button>
+          <button
+            type="button"
+            onClick={() => {
               resetDemoCatalogToDefaults();
               showToast('Catálogo y precios recargados desde el archivo initialCatalog.ts');
             }}
@@ -396,6 +418,21 @@ export const AdminPage: React.FC = () => {
             <LogOut className="w-3.5 h-3.5" />
             <span>Cerrar Sesión</span>
           </button>
+        </div>
+      </div>
+
+      {/* Static Architecture Notice (No External Database) */}
+      <div className="bg-cream border border-beige-dark rounded-2xl p-4 flex items-start gap-3 text-xs text-coffee-light">
+        <ShieldCheck className="w-5 h-5 text-sage-dark shrink-0 mt-0.5" />
+        <div>
+          <strong className="text-coffee block">
+            Modo tienda estática (sin base de datos externa):
+          </strong>
+          <span>
+            Los cambios realizados en este panel se guardan únicamente en este navegador (<code>localStorage</code>) para vista previa y pruebas locales; no se sincronizan automáticamente entre dispositivos. Para publicar cambios permanentes para todos los visitantes en GitHub Pages, edita{' '}
+            <code>src/data/initialCatalog.ts</code>, guarda las imágenes en{' '}
+            <code>public/images/catalog/&lt;categoria&gt;/</code> y haz push a la rama <code>main</code>.
+          </span>
         </div>
       </div>
 
@@ -1399,7 +1436,7 @@ export const AdminPage: React.FC = () => {
                     ctaText: 'Ver Ofertas',
                     ctaLink: '/?ofertas=true#ofertas',
                     image:
-                      `${import.meta.env.BASE_URL}images/catalog/chronos-kit-repuestos-45.jpg`,
+                      `${import.meta.env.BASE_URL}images/catalog/rostro/chronos-kit-repuestos-45.jpg`,
                     bgTone: 'rose',
                     isActive: true,
                   });
