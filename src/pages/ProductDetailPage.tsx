@@ -21,6 +21,7 @@ import {
   isPromoActive,
 } from '../utils/securityAndFormat';
 import { ProductCard } from '../components/catalog/ProductCard';
+import { ProductImage } from '../components/common/ProductImage';
 import { buildWhatsAppUrl } from '../services/whatsappService';
 
 export const ProductDetailPage: React.FC = () => {
@@ -121,11 +122,13 @@ export const ProductDetailPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 bg-white rounded-[2.5rem] p-6 sm:p-10 border border-beige-dark shadow-soft">
         {/* Left: Photo Gallery */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-cream border border-beige-dark">
-            <img
+          <div className="relative aspect-square rounded-3xl overflow-hidden bg-[#FAF7F3] border border-beige-dark">
+            <ProductImage
               src={product.images[selectedImageIdx] || product.images[0]}
               alt={product.name}
-              className="w-full h-full object-cover"
+              brandLine={product.brandLine}
+              reference={product.reference}
+              loading="eager"
             />
             <div className="absolute top-4 left-4 flex flex-col gap-2">
               {discountPercent > 0 && (
@@ -155,10 +158,11 @@ export const ProductDetailPage: React.FC = () => {
                       : 'border-beige-dark opacity-70 hover:opacity-100'
                   }`}
                 >
-                  <img
+                  <ProductImage
                     src={imgUrl}
                     alt={`${product.name} vista ${idx + 1}`}
-                    className="w-full h-full object-cover"
+                    brandLine={product.brandLine}
+                    compact
                   />
                 </button>
               ))}

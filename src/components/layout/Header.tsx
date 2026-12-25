@@ -71,35 +71,35 @@ export const Header: React.FC<HeaderProps> = ({ onQuickSearch }) => {
       </div>
 
       {/* Main Header Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-        <div className="flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-3.5">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
           {/* Mobile menu toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-full text-coffee hover:bg-rose-pastel/40 transition-colors"
+            className="lg:hidden p-1.5 sm:p-2 rounded-full text-coffee hover:bg-rose-pastel/40 transition-colors shrink-0"
             aria-label="Abrir menú principal"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
 
           {/* Brand Logo */}
-          <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-rose-pastel via-beige to-sage/40 border border-rose-accent/40 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-rose-pastel via-beige to-sage/40 border border-rose-accent/40 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
               <svg
                 viewBox="0 0 36 36"
-                className="w-6 h-6 text-coffee fill-current"
+                className="w-5 h-5 sm:w-6 sm:h-6 text-coffee fill-current"
                 aria-hidden="true"
               >
                 <path d="M18 4C12.5 9.5 9 15.2 9 20.5C9 25.7 13 30 18 30C23 30 27 25.7 27 20.5C27 15.2 23.5 9.5 18 4ZM18 27.5C14.3 27.5 11.5 24.4 11.5 20.5C11.5 17 13.7 12.7 18 8.1C22.3 12.7 24.5 17 24.5 20.5C24.5 24.4 21.7 27.5 18 27.5Z" />
                 <path d="M18 13C16.8 15.8 15.5 18.2 15.5 20.5C15.5 22.2 16.6 23.5 18 23.5C19.4 23.5 20.5 22.2 20.5 20.5C20.5 18.2 19.2 15.8 18 13Z" />
               </svg>
             </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-coffee leading-none">
+            <div className="flex flex-col min-w-0">
+              <span className="font-serif text-xl sm:text-3xl font-bold tracking-wider text-coffee leading-none">
                 {settings.logoTextPrimary}
               </span>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-coffee-light font-medium mt-0.5">
+              <span className="text-[8.5px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-coffee-light font-medium mt-0.5 truncate">
                 {settings.logoTextSecondary}
               </span>
             </div>
@@ -127,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({ onQuickSearch }) => {
           </form>
 
           {/* Quick Actions: Order Tracking, Admin & Cart */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <Link
               to="/seguimiento"
               className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium text-coffee hover:bg-beige/70 transition-colors"
@@ -139,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({ onQuickSearch }) => {
 
             <Link
               to="/admin"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium text-coffee-light hover:text-coffee hover:bg-beige/70 transition-colors"
+              className="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-full text-xs font-medium text-coffee-light hover:text-coffee hover:bg-beige/70 transition-colors"
               title="Panel Administrativo de la Asesora"
             >
               <Lock className="w-3.5 h-3.5 text-sage-dark" />
@@ -151,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({ onQuickSearch }) => {
             <button
               type="button"
               onClick={() => setIsCartDrawerOpen(true)}
-              className="relative flex items-center gap-2 bg-rose-pastel/70 hover:bg-rose-pastel text-coffee px-3.5 py-2 rounded-full font-medium text-sm transition-all shadow-sm"
+              className="relative flex items-center gap-1.5 sm:gap-2 bg-rose-pastel/70 hover:bg-rose-pastel text-coffee px-2.5 sm:px-3.5 py-2 rounded-full font-medium text-sm transition-all shadow-sm"
               aria-label="Abrir carrito de compras"
             >
               <ShoppingBag className="w-5 h-5 text-coffee" />

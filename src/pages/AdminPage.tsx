@@ -22,6 +22,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { ProductImage } from '../components/common/ProductImage';
 import { BRAND_LINES, CATEGORIES } from '../data/initialCatalog';
 import {
   AudienceType,
@@ -206,9 +207,7 @@ export const AdminPage: React.FC = () => {
       isFeatured: false,
       isNew: true,
       isBestSeller: false,
-      images: [
-        'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85',
-      ],
+      images: [],
       audience: 'Femenino',
       olfactoryFamily: 'Floral',
       fragranceType: 'Eau de Parfum',
@@ -1294,11 +1293,14 @@ export const AdminPage: React.FC = () => {
                   return (
                     <tr key={prod.id} className="hover:bg-cream/40">
                       <td className="py-3 px-4 flex items-center gap-3">
-                        <img
-                          src={prod.images[0]}
-                          alt={prod.name}
-                          className="w-11 h-11 rounded-xl object-cover border border-beige shrink-0"
-                        />
+                        <div className="w-11 h-11 rounded-xl overflow-hidden border border-beige shrink-0">
+                          <ProductImage
+                            src={prod.images[0]}
+                            alt={prod.name}
+                            brandLine={prod.brandLine}
+                            compact
+                          />
+                        </div>
                         <div>
                           <strong className="text-coffee block line-clamp-1">
                             {prod.name}
@@ -1397,7 +1399,7 @@ export const AdminPage: React.FC = () => {
                     ctaText: 'Ver Ofertas',
                     ctaLink: '/?ofertas=true#ofertas',
                     image:
-                      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=85',
+                      `${import.meta.env.BASE_URL}images/catalog/chronos-kit-repuestos-45.jpg`,
                     bgTone: 'rose',
                     isActive: true,
                   });

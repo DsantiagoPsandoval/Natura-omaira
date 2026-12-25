@@ -90,16 +90,34 @@ const STORAGE_KEYS = {
 };
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // 1. Products state (Loaded from src/data/initialCatalog.ts + local overrides, merging any new catalog additions)
+  // 1. Products state (Loaded from src/data/initialCatalog.ts + local overrides, sanitizing legacy broken/stock URLs)
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          const existingIds = new Set(parsed.map((p: Product) => p.id));
+          const initialById = new Map(INITIAL_PRODUCTS.map((p) => [p.id, p]));
+          const migrated = parsed.map((p: Product) => {
+            const init = initialById.get(p.id);
+            if (!init) return p;
+            const hasLegacyUnsplash =
+              Array.isArray(p.images) &&
+              p.images.some((img) => typeof img === 'string' && img.includes('images.unsplash.com'));
+            const hasRelativeCatalogImg =
+              Array.isArray(p.images) &&
+              p.images.some((img) => typeof img === 'string' && img.startsWith('./images/catalog/'));
+            if (hasLegacyUnsplash) {
+              return { ...p, images: init.images, isFeatured: init.isFeatured };
+            }
+            if (hasRelativeCatalogImg) {
+              return { ...p, images: init.images };
+            }
+            return p;
+          });
+          const existingIds = new Set(migrated.map((p: Product) => p.id));
           const missingInitial = INITIAL_PRODUCTS.filter((p) => !existingIds.has(p.id));
-          return missingInitial.length > 0 ? [...parsed, ...missingInitial] : parsed;
+          return missingInitial.length > 0 ? [...migrated, ...missingInitial] : migrated;
         }
       }
     } catch {
@@ -108,13 +126,22 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return INITIAL_PRODUCTS;
   });
 
-  // 2. Banners state
+  // 2. Banners state (migrates legacy Unsplash banners to verified local Natura banners)
   const [banners, setBanners] = useState<PromotionalBanner[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.BANNERS);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const initialById = new Map(INITIAL_BANNERS.map((b) => [b.id, b]));
+          return parsed.map((b: PromotionalBanner) => {
+            const init = initialById.get(b.id);
+            if (init && typeof b.image === 'string' && b.image.includes('images.unsplash.com')) {
+              return { ...b, image: init.image };
+            }
+            return b;
+          });
+        }
       }
     } catch {
       // Fallback

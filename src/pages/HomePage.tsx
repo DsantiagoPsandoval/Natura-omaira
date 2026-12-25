@@ -243,7 +243,10 @@ export const HomePage: React.FC = () => {
             return discB - discA;
           case 'destacados':
           default:
-            return Number(b.isFeatured) - Number(a.isFeatured);
+            return (
+              Number(b.isFeatured) - Number(a.isFeatured) ||
+              Number(b.images.length > 0) - Number(a.images.length > 0)
+            );
         }
       });
   }, [
@@ -366,8 +369,8 @@ export const HomePage: React.FC = () => {
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-soft-lg border-4 border-white bg-beige relative">
                   <img
-                    src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1000&q=85"
-                    alt="Perfumería y cuidado personal Natura en Colombia"
+                    src={`${import.meta.env.BASE_URL}images/catalog/perfume-ilia-secreto-50ml.jpg`}
+                    alt="Eau de Parfum Ilía Secreto — Perfumería Natura en Colombia"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-coffee-dark/70 via-transparent to-transparent" />
@@ -384,8 +387,8 @@ export const HomePage: React.FC = () => {
                 {/* Floating Secondary Card 1 */}
                 <div className="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-soft-lg border border-beige-dark absolute -bottom-5 -left-6 max-w-[230px] animate-float">
                   <img
-                    src="https://images.unsplash.com/photo-1608248597359-0e6d526a6c58?auto=format&fit=crop&w=300&q=80"
-                    alt="Cuidado corporal Ekos"
+                    src={`${import.meta.env.BASE_URL}images/catalog/tododia-rutina-mora-durazno.jpg`}
+                    alt="Cuidado corporal Natura Tododia"
                     className="w-12 h-12 rounded-xl object-cover shrink-0"
                   />
                   <div>

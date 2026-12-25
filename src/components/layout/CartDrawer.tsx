@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
+import { ProductImage } from '../common/ProductImage';
 import { formatCOP } from '../../utils/securityAndFormat';
 
 export const CartDrawer: React.FC = () => {
@@ -124,11 +125,11 @@ export const CartDrawer: React.FC = () => {
                       onClick={() => setIsCartDrawerOpen(false)}
                       className="w-20 h-20 rounded-xl overflow-hidden bg-cream shrink-0 border border-beige"
                     >
-                      <img
+                      <ProductImage
                         src={item.product.images[0]}
                         alt={item.product.name}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
+                        brandLine={item.product.brandLine}
+                        compact
                       />
                     </Link>
 

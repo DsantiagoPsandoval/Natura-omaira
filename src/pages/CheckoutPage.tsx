@@ -15,6 +15,7 @@ import {
   PackageSearch,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { ProductImage } from '../components/common/ProductImage';
 import { COLOMBIAN_DEPARTMENTS } from '../data/initialCatalog';
 import { CustomerData, Order, PaymentMethodType } from '../types';
 import {
@@ -1000,11 +1001,14 @@ export const CheckoutPage: React.FC = () => {
                   key={item.product.id}
                   className="flex items-center gap-3 bg-cream p-3 rounded-2xl border border-beige"
                 >
-                  <img
-                    src={item.product.images[0]}
-                    alt={item.product.name}
-                    className="w-14 h-14 rounded-xl object-cover shrink-0"
-                  />
+                  <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-beige">
+                    <ProductImage
+                      src={item.product.images[0]}
+                      alt={item.product.name}
+                      brandLine={item.product.brandLine}
+                      compact
+                    />
+                  </div>
                   <div className="flex-1 min-w-0">
                     <span className="text-[10px] font-bold uppercase text-sage-dark block">
                       {item.product.brandLine} • {item.product.reference}

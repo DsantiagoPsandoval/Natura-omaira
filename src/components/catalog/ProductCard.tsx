@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Product } from '../../types';
+import { ProductImage } from '../common/ProductImage';
 import { useStore } from '../../context/StoreContext';
 import {
   calculateDiscountPercent,
@@ -61,13 +62,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
     <article className="group bg-white rounded-3xl border border-beige-dark/80 shadow-card hover:shadow-soft-lg transition-all duration-300 flex flex-col overflow-hidden">
       {/* Product Image Header */}
-      <div className="relative aspect-[4/4] bg-cream overflow-hidden">
+      <div className="relative aspect-square bg-[#FAF7F3] overflow-hidden border-b border-beige/60">
         <Link to={`/producto/${product.slug}`} className="block w-full h-full">
-          <img
+          <ProductImage
             src={product.images[0]}
             alt={product.name}
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            brandLine={product.brandLine}
+            reference={product.reference}
+            imgClassName="group-hover:scale-105 transition-transform duration-500"
           />
         </Link>
 
