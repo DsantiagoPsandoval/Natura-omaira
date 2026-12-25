@@ -920,7 +920,7 @@ export const CheckoutPage: React.FC = () => {
                   className="mt-1 rounded text-coffee focus:ring-rose-accent"
                 />
                 <span className="text-coffee leading-relaxed">
-                  <strong>Autorización previa e informada (Ley 1581 de 2012):</strong> Autorizo de manera libre, previa, expresa e informada el tratamiento de mis datos personales conforme a la{' '}
+                  <strong>Autorización previa e informada (Ley 1581 de 2012):</strong> Autorizo de manera libre, previa, expresa e informada a <strong>{settings.legal.responsibleName}</strong> (Responsable del Tratamiento en {settings.storeName}) para tratar mis datos personales conforme a la{' '}
                   <Link
                     to="/politicas/tratamiento-de-datos"
                     target="_blank"

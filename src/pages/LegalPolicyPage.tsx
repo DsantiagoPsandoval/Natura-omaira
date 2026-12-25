@@ -109,6 +109,11 @@ export const LegalPolicyPage: React.FC = () => {
     : 'terminos';
 
   const legal = settings.legal;
+  const hasPublicDocument = Boolean(legal.nitOrDocument && legal.nitOrDocument.trim());
+  const hasPublicAddress = Boolean(legal.physicalAddress && legal.physicalAddress.trim());
+  const publicLocationText = hasPublicAddress
+    ? `${legal.physicalAddress}, ${legal.physicalCityAndDepartment}`
+    : `${legal.physicalCityAndDepartment || 'Colombia'} (comercio electrónico independiente; atención y notificaciones por canales oficiales)`;
   const whatsappHelpUrl = buildWhatsAppUrl(
     settings.whatsappNumber,
     `¡Hola! Tengo una consulta o solicitud relacionada con las políticas legales y atención al consumidor de ${settings.storeName}.`
@@ -202,8 +207,19 @@ export const LegalPolicyPage: React.FC = () => {
               ¿Necesitas radicar una consulta o reclamo?
             </h2>
             <p className="text-coffee-light leading-relaxed">
-              Puedes comunicarte directamente con atención al cliente por WhatsApp o correo electrónico para consultas de pedidos, garantías, retracto o ejercicio de tus derechos de Habeas Data.
+              Puedes comunicarte directamente con <strong>{legal.responsibleName}</strong> por WhatsApp o correo electrónico para consultas de pedidos, garantías, retracto, PQRS o ejercicio de tus derechos de Habeas Data.
             </p>
+            <div className="bg-white/80 rounded-2xl p-3 border border-rose-accent/30 space-y-1 text-[11px] text-coffee">
+              <div>
+                <strong>Correo:</strong>{' '}
+                <a href={`mailto:${legal.contactEmail}`} className="text-rose-deep underline break-all">
+                  {legal.contactEmail}
+                </a>
+              </div>
+              <div>
+                <strong>Teléfono / WhatsApp:</strong> {legal.contactPhone || `+${settings.whatsappNumber}`}
+              </div>
+            </div>
             <a
               href={whatsappHelpUrl}
               target="_blank"
@@ -238,7 +254,11 @@ export const LegalPolicyPage: React.FC = () => {
                   1. Identificación del Vendedor y Naturaleza Independiente
                 </h3>
                 <p className="text-coffee-light">
-                  El presente sitio web es operado por <strong>{legal.responsibleName}</strong>, actuando en calidad de vendedora independiente ({settings.consultantTitle}), identificada con <strong>{legal.nitOrDocument}</strong>, con domicilio en <strong>{legal.physicalAddress}, {legal.physicalCityAndDepartment}</strong>, correo electrónico <strong>{legal.contactEmail}</strong> y línea de atención <strong>{legal.contactPhone}</strong> (WhatsApp: +{settings.whatsappNumber}).
+                  El presente sitio web es operado por <strong>{legal.responsibleName}</strong>, persona natural que actúa en calidad de titular y vendedora independiente ({settings.consultantTitle}, sin constituirse como sociedad comercial){hasPublicDocument ? `, identificada con ${legal.nitOrDocument}` : ''}, con operación en <strong>{publicLocationText}</strong>, correo electrónico de contacto{' '}
+                  <a href={`mailto:${legal.contactEmail}`} className="text-rose-deep font-bold underline">
+                    {legal.contactEmail}
+                  </a>{' '}
+                  y línea de atención telefónica / WhatsApp <strong>{legal.contactPhone}</strong>.
                 </p>
                 <div className="bg-cream p-4 rounded-2xl border border-beige-dark text-coffee font-medium text-xs leading-relaxed">
                   <strong>Aclaración sobre el uso de la marca Natura:</strong> &ldquo;{NATURA_INDEPENDENT_DECLARATION}&rdquo;
@@ -338,7 +358,11 @@ export const LegalPolicyPage: React.FC = () => {
                   7. Atención al Cliente y Procedimiento de Reclamaciones
                 </h3>
                 <p className="text-coffee-light">
-                  Para peticiones, quejas, reclamos, solicitudes de garantía o cancelaciones, comunícate a través de nuestro WhatsApp <strong>+{settings.whatsappNumber}</strong> o correo electrónico <strong>{legal.contactEmail}</strong> en el horario de atención: {settings.businessHours}.
+                  Para peticiones, quejas, reclamos (PQRS), solicitudes de garantía, retracto o cancelaciones, comunícate directamente con <strong>{legal.responsibleName}</strong> a través de WhatsApp al <strong>{legal.contactPhone}</strong> o al correo electrónico{' '}
+                  <a href={`mailto:${legal.contactEmail}`} className="text-rose-deep font-bold underline">
+                    {legal.contactEmail}
+                  </a>{' '}
+                  en el horario de atención: {settings.businessHours}.
                 </p>
                 <p className="text-coffee-light">
                   Adicionalmente, como consumidor en Colombia cuentas con la protección y canales de la{' '}
@@ -380,11 +404,21 @@ export const LegalPolicyPage: React.FC = () => {
                   En cumplimiento de la Ley 1581 de 2012 y sus normas reglamentarias vigentes en la República de Colombia (Decreto 1377 de 2013 compilado en el Decreto 1074 de 2015), se identifica al Responsable del Tratamiento de los datos personales recopilados a través de <strong>{settings.storeName}</strong>:
                 </p>
                 <div className="bg-cream p-4 rounded-2xl border border-beige-dark space-y-1.5 text-xs">
-                  <p><strong>Nombre completo o razón social:</strong> {legal.responsibleName}</p>
-                  <p><strong>Identificación (C.C. / NIT):</strong> {legal.nitOrDocument}</p>
-                  <p><strong>Domicilio / dirección comercial:</strong> {legal.physicalAddress}, {legal.physicalCityAndDepartment}</p>
-                  <p><strong>Correo electrónico oficial (Habeas Data / PQRS):</strong> {legal.contactEmail}</p>
-                  <p><strong>Teléfono / WhatsApp de contacto:</strong> {legal.contactPhone} (WhatsApp: +{settings.whatsappNumber})</p>
+                  <p><strong>Responsable del Tratamiento (Persona natural):</strong> {legal.responsibleName}</p>
+                  <p>
+                    <strong>Naturaleza jurídica e identificación:</strong>{' '}
+                    {hasPublicDocument
+                      ? legal.nitOrDocument
+                      : 'Persona natural — titular independiente en Colombia (no constituida como sociedad comercial). Por protección de datos personales, el número de documento de identidad no se publica abiertamente en el sitio web y se suministra a titulares o autoridades competentes cuando exista requerimiento legal o solicitud verificada.'}
+                  </p>
+                  <p><strong>País de operación y notificaciones:</strong> {publicLocationText}</p>
+                  <p>
+                    <strong>Correo electrónico oficial (Habeas Data / PQRS):</strong>{' '}
+                    <a href={`mailto:${legal.contactEmail}`} className="text-rose-deep font-semibold underline">
+                      {legal.contactEmail}
+                    </a>
+                  </p>
+                  <p><strong>Teléfono / WhatsApp de contacto:</strong> {legal.contactPhone}</p>
                 </div>
               </section>
 
@@ -462,7 +496,11 @@ export const LegalPolicyPage: React.FC = () => {
                   7. Procedimiento y Tiempos de Respuesta para Consultas y Reclamos
                 </h3>
                 <p className="text-coffee-light">
-                  Para ejercer tus derechos (consultas, actualización, rectificación, revocatoria de autorización o supresión de datos), envía tu solicitud al correo <strong>{legal.contactEmail}</strong> o al WhatsApp <strong>+{settings.whatsappNumber}</strong> indicando: nombre completo, número de contacto o correo registrado, descripción clara de la solicitud y los documentos de soporte si aplican.
+                  Para ejercer tus derechos (consultas, actualización, rectificación, revocatoria de autorización o supresión de datos) frente a <strong>{legal.responsibleName}</strong>, envía tu solicitud al correo{' '}
+                  <a href={`mailto:${legal.contactEmail}`} className="text-rose-deep font-bold underline">
+                    {legal.contactEmail}
+                  </a>{' '}
+                  o al WhatsApp <strong>{legal.contactPhone}</strong> indicando: nombre completo, número de contacto o correo registrado, descripción clara de la solicitud y los documentos de soporte si aplican.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="bg-cream p-4 rounded-2xl border border-beige-dark text-xs space-y-1">
@@ -501,7 +539,7 @@ export const LegalPolicyPage: React.FC = () => {
               </div>
 
               <p className="text-coffee-light">
-                En <strong>{settings.storeName}</strong> valoramos tu privacidad. Esta política explica de forma clara y honesta cómo se maneja la información cuando visitas la tienda, realizas un pedido o nos escribes por WhatsApp. Para los aspectos jurídicos detallados bajo la Ley 1581 de 2012, consulta también nuestra{' '}
+                En <strong>{settings.storeName}</strong>, operada por <strong>{legal.responsibleName}</strong> como persona natural y Responsable del Tratamiento de los datos personales, valoramos y protegemos tu privacidad conforme a la Ley 1581 de 2012. Esta política explica de forma clara y honesta cómo se maneja la información cuando visitas la tienda, realizas un pedido o nos escribes por WhatsApp. Para los aspectos jurídicos detallados, consulta también nuestra{' '}
                 <Link to="/politicas/tratamiento-de-datos" className="text-rose-deep font-bold underline">
                   Política de Tratamiento de Datos Personales
                 </Link>
@@ -559,7 +597,11 @@ export const LegalPolicyPage: React.FC = () => {
                   5. Control de tu Información
                 </h3>
                 <p className="text-coffee-light">
-                  Puedes vaciar tu carrito en cualquier momento o limpiar el almacenamiento local desde la configuración de tu navegador. Para solicitar actualización, corrección o eliminación de los datos asociados a tus pedidos, escríbenos a <strong>{legal.contactEmail}</strong> o al WhatsApp <strong>+{settings.whatsappNumber}</strong>.
+                  Puedes vaciar tu carrito en cualquier momento o limpiar el almacenamiento local desde la configuración de tu navegador. Para solicitar actualización, corrección, revocatoria o eliminación de los datos asociados a tus pedidos frente a <strong>{legal.responsibleName}</strong>, escríbenos a{' '}
+                  <a href={`mailto:${legal.contactEmail}`} className="text-rose-deep font-bold underline">
+                    {legal.contactEmail}
+                  </a>{' '}
+                  o al WhatsApp <strong>{legal.contactPhone}</strong>.
                 </p>
               </section>
             </article>
@@ -850,26 +892,38 @@ export const LegalPolicyPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="bg-cream p-4 rounded-2xl border border-beige-dark space-y-1">
                   <span className="text-[10px] uppercase tracking-wider text-coffee-light block">
-                    Nombre completo o razón social
+                    Titular y responsable del establecimiento
                   </span>
                   <strong className="text-coffee text-sm block">{legal.responsibleName}</strong>
                   <span className="text-[11px] text-coffee-light block">
-                    Actividad: Persona natural / Consultoría independiente de productos Natura
+                    Persona natural · Consultora y vendedora independiente de productos Natura (no constituida como sociedad comercial)
                   </span>
                 </div>
 
                 <div className="bg-cream p-4 rounded-2xl border border-beige-dark space-y-1">
                   <span className="text-[10px] uppercase tracking-wider text-coffee-light block">
-                    Identificación o NIT
+                    Naturaleza jurídica y privacidad
                   </span>
-                  <strong className="text-coffee text-sm block">{legal.nitOrDocument}</strong>
+                  <strong className="text-coffee text-sm block">
+                    {hasPublicDocument ? legal.nitOrDocument : 'Persona natural en Colombia'}
+                  </strong>
+                  {!hasPublicDocument && (
+                    <span className="text-[11px] text-coffee-light block">
+                      Por seguridad y protección de datos personales, el documento de identidad no se exhibe públicamente y puede verificarse ante requerimientos legales o de titulares por canales oficiales.
+                    </span>
+                  )}
                 </div>
 
                 <div className="bg-cream p-4 rounded-2xl border border-beige-dark space-y-1">
                   <span className="text-[10px] uppercase tracking-wider text-coffee-light block">
-                    Correo electrónico de atención y PQRS
+                    Correo electrónico de atención, PQRS y Habeas Data
                   </span>
-                  <strong className="text-coffee text-sm block break-all">{legal.contactEmail}</strong>
+                  <a
+                    href={`mailto:${legal.contactEmail}`}
+                    className="text-rose-deep hover:text-coffee text-sm font-bold underline block break-all"
+                  >
+                    {legal.contactEmail}
+                  </a>
                 </div>
 
                 <div className="bg-cream p-4 rounded-2xl border border-beige-dark space-y-1">
@@ -878,16 +932,16 @@ export const LegalPolicyPage: React.FC = () => {
                   </span>
                   <strong className="text-coffee text-sm block">{legal.contactPhone}</strong>
                   <span className="text-[11px] text-coffee-light block">
-                    WhatsApp comercial: +{settings.whatsappNumber}
+                    Canal oficial de pedidos, asesoría y atención al consumidor
                   </span>
                 </div>
 
                 <div className="bg-cream p-4 rounded-2xl border border-beige-dark space-y-1 sm:col-span-2">
                   <span className="text-[10px] uppercase tracking-wider text-coffee-light block">
-                    Domicilio o dirección comercial de notificación
+                    Ámbito de operación y canal de notificaciones
                   </span>
                   <strong className="text-coffee text-sm block">
-                    {legal.physicalAddress} — {legal.physicalCityAndDepartment}
+                    {publicLocationText}
                   </strong>
                 </div>
 
@@ -897,7 +951,7 @@ export const LegalPolicyPage: React.FC = () => {
                   </span>
                   <strong className="text-coffee text-sm block">{settings.businessHours}</strong>
                   <span className="text-[11px] text-coffee-light block">
-                    Atención personalizada para asesoría de productos, seguimiento de pedidos, cambios, devoluciones, garantías y solicitudes de Habeas Data.
+                    Atención personalizada para asesoría de productos, seguimiento de pedidos, cambios, devoluciones, garantías, reclamos y solicitudes de Habeas Data.
                   </span>
                 </div>
               </div>

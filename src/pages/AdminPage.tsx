@@ -1946,7 +1946,7 @@ export const AdminPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block font-bold text-coffee mb-1">
-                  Nombre Completo o Razón Social del Responsable
+                  Nombre Completo de la Responsable (Persona Natural)
                 </label>
                 <input
                   type="text"
@@ -1967,7 +1967,7 @@ export const AdminPage: React.FC = () => {
 
               <div>
                 <label className="block font-bold text-coffee mb-1">
-                  C.C. o NIT del Responsable
+                  Identificación Pública (Opcional — no exponer cédula completa sin necesidad legal)
                 </label>
                 <input
                   type="text"
@@ -2009,7 +2009,7 @@ export const AdminPage: React.FC = () => {
 
               <div>
                 <label className="block font-bold text-coffee mb-1">
-                  Domicilio y Ciudad en Colombia
+                  Dirección Comercial de Notificación (Opcional)
                 </label>
                 <input
                   type="text"

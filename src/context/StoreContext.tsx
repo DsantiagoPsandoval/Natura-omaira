@@ -122,12 +122,38 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return INITIAL_BANNERS;
   });
 
-  // 3. Store settings state
+  // 3. Store settings state (migrates legacy unconfigured placeholders to real owner defaults)
   const [settings, setSettings] = useState<StoreSettings>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.SETTINGS);
       if (saved) {
-        return { ...INITIAL_SETTINGS, ...JSON.parse(saved) };
+        const parsed = JSON.parse(saved) as Partial<StoreSettings>;
+        const merged: StoreSettings = {
+          ...INITIAL_SETTINGS,
+          ...parsed,
+          legal: {
+            ...INITIAL_SETTINGS.legal,
+            ...(parsed.legal || {}),
+          },
+        };
+
+        if (!parsed.whatsappNumber || parsed.whatsappNumber === '573000000000') {
+          merged.whatsappNumber = INITIAL_SETTINGS.whatsappNumber;
+        }
+        if (!parsed.supportEmail || parsed.supportEmail === 'contacto@configurar-tienda.co') {
+          merged.supportEmail = INITIAL_SETTINGS.supportEmail;
+        }
+        if (parsed.consultantName === 'Omaira — Consultora de Belleza Independiente') {
+          merged.consultantName = INITIAL_SETTINGS.consultantName;
+        }
+        if (
+          !parsed.legal ||
+          !parsed.legal.isConfigured ||
+          parsed.legal.responsibleName?.includes('PENDIENTE CONFIGURAR')
+        ) {
+          merged.legal = INITIAL_SETTINGS.legal;
+        }
+        return merged;
       }
     } catch {
       // Fallback

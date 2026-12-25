@@ -112,7 +112,15 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-rose-pastel shrink-0" />
-                <span>{settings.supportEmail}</span>
+                <a
+                  href={`mailto:${settings.supportEmail}`}
+                  className="hover:text-rose-pastel transition-colors"
+                >
+                  {settings.supportEmail}
+                </a>
+              </div>
+              <div className="text-[11px] text-beige/80 pt-1">
+                Responsable: <strong className="text-cream">{settings.legal.responsibleName}</strong> (Persona natural · Vendedora independiente)
               </div>
             </div>
 

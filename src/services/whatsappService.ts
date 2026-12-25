@@ -86,7 +86,7 @@ ${paymentInstructions}
 }
 
 export function buildWhatsAppUrl(phoneNumber: string, message: string): string {
-  const cleanPhone = phoneNumber.replace(/\D/g, '') || '573000000000';
+  const cleanPhone = phoneNumber.replace(/\D/g, '') || '573134724130';
   const encodedMessage = encodeURIComponent(message);
   return `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
 }

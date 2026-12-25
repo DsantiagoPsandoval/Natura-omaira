@@ -1288,24 +1288,43 @@ export const HomePage: React.FC = () => {
               <div className="flex items-start gap-3 p-4 rounded-2xl bg-cream border border-beige-dark">
                 <Phone className="w-5 h-5 text-rose-deep shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-coffee block">WhatsApp Directo</span>
-                  <span className="text-coffee-light">+{settings.whatsappNumber}</span>
+                  <span className="font-bold text-coffee block">Teléfono y WhatsApp Directo</span>
+                  <a
+                    href={whatsappDirectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-coffee-light hover:text-rose-deep transition-colors"
+                  >
+                    {settings.legal.contactPhone || `+${settings.whatsappNumber}`}
+                  </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 p-4 rounded-2xl bg-cream border border-beige-dark">
                 <Mail className="w-5 h-5 text-rose-deep shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-coffee block">Correo Electrónico</span>
-                  <span className="text-coffee-light">{settings.supportEmail}</span>
+                  <span className="font-bold text-coffee block">Correo Electrónico y PQRS</span>
+                  <a
+                    href={`mailto:${settings.supportEmail}`}
+                    className="text-coffee-light hover:text-rose-deep transition-colors break-all"
+                  >
+                    {settings.supportEmail}
+                  </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3 p-4 rounded-2xl bg-cream border border-beige-dark sm:col-span-2">
                 <Clock className="w-5 h-5 text-sage-dark shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-coffee block">Horarios de Atención</span>
-                  <span className="text-coffee-light">{settings.businessHours}</span>
+                  <span className="font-bold text-coffee block">Horarios de Atención y Canales del Consumidor</span>
+                  <span className="text-coffee-light block">{settings.businessHours}</span>
+                  <span className="text-[11px] text-coffee-light block mt-1">
+                    Titular y responsable: <strong>{settings.legal.responsibleName}</strong> (persona natural · comercio electrónico independiente en Colombia).{' '}
+                    <Link to="/politicas/informacion-vendedor" className="text-rose-deep font-semibold underline">
+                      Ver información legal y protección de datos
+                    </Link>
+                    .
+                  </span>
                 </div>
               </div>
             </div>

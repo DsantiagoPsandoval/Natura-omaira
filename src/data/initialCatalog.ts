@@ -132,17 +132,17 @@ export const BRAND_LINES = [
 ];
 
 export const INITIAL_SETTINGS: StoreSettings = {
-  storeName: 'Omaira Natura Beauty Store',
+  storeName: 'Natura Omaira Beauty Store',
   storeTagline: 'Consultoría de Belleza y Bienestar Independiente',
-  consultantName: 'Omaira — Consultora de Belleza Independiente',
-  consultantTitle: 'Asesora Independiente de Productos Natura en Colombia',
+  consultantName: 'Omaira Sandoval Morales — Consultora de Belleza Independiente',
+  consultantTitle: 'Persona Natural · Consultora Independiente de Productos Natura en Colombia',
   logoTextPrimary: 'OMAIRA',
   logoTextSecondary: 'NATURA BEAUTY STORE',
   topBarMessage: 'Descubre tu esencia | Productos Natura | Atención personalizada | Entrega estimada: 5 a 9 días calendario',
-  whatsappNumber: '573000000000', // Configurable por la asesora desde el panel administrativo
+  whatsappNumber: '573134724130',
   instagramUrl: 'https://instagram.com/',
   facebookUrl: 'https://facebook.com/',
-  supportEmail: 'contacto@configurar-tienda.co',
+  supportEmail: 'Omaira.sm1@gmail.com',
   businessHours: 'Lunes a Sábado: 8:00 a. m. a 7:00 p. m. | Domingos y festivos: Atención por WhatsApp',
   enableContraentrega: true,
   enableTransferencia: true,
@@ -198,15 +198,15 @@ export const INITIAL_SETTINGS: StoreSettings = {
       'Tarifa de envío sujeta a configuración de la asesora según ciudad de destino. Se confirma antes del despacho.',
   },
   legal: {
-    responsibleName: '[PENDIENTE CONFIGURAR: Nombre Completo o Razón Social del Responsable]',
-    nitOrDocument: '[PENDIENTE CONFIGURAR: C.C. / NIT]',
-    contactEmail: '[PENDIENTE CONFIGURAR: Correo oficial para Protección de Datos y PQRS]',
-    contactPhone: '[PENDIENTE CONFIGURAR: Teléfono de contacto oficial]',
-    physicalCityAndDepartment: '[PENDIENTE CONFIGURAR: Ciudad y Departamento, Colombia]',
-    physicalAddress: '[PENDIENTE CONFIGURAR: Domicilio o dirección de notificación]',
+    responsibleName: 'Omaira Sandoval Morales',
+    nitOrDocument: '',
+    contactEmail: 'Omaira.sm1@gmail.com',
+    contactPhone: '+57 313 472 4130',
+    physicalCityAndDepartment: 'Colombia',
+    physicalAddress: '',
     superintendenceNote:
       'Cumplimiento de la Ley 1581 de 2012, Decreto 1074 de 2015 y Ley 1480 de 2011 (Estatuto del Consumidor de Colombia).',
-    isConfigured: false,
+    isConfigured: true,
   },
 };
 
