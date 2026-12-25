@@ -13,10 +13,18 @@ import { LegalPolicyPage } from './pages/LegalPolicyPage';
 import { AdminPage } from './pages/AdminPage';
 
 const ScrollToTopOnRouteChange: React.FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace(/^#/, '');
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 

@@ -187,14 +187,14 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <a href="/#preguntas-frecuentes" className="hover:text-rose-pastel transition-colors">
+                <Link to="/#preguntas-frecuentes" className="hover:text-rose-pastel transition-colors">
                   Preguntas Frecuentes (FAQ)
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#contacto" className="hover:text-rose-pastel transition-colors">
+                <Link to="/#contacto" className="hover:text-rose-pastel transition-colors">
                   Canales de Contacto
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/admin" className="hover:text-rose-pastel transition-colors">

@@ -309,19 +309,19 @@ export const HomePage: React.FC = () => {
 
               {/* CTA Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="#catalogo"
+                <Link
+                  to="/#catalogo"
                   className="bg-coffee hover:bg-coffee-dark text-cream font-semibold text-xs sm:text-sm uppercase tracking-wider px-7 py-4 rounded-full shadow-soft hover:shadow-soft-lg transition-all"
                 >
                   EXPLORAR CATÁLOGO
-                </a>
-                <a
-                  href="#ofertas"
+                </Link>
+                <Link
+                  to="/#ofertas"
                   className="bg-white hover:bg-rose-pastel/60 text-coffee border border-rose-accent font-semibold text-xs sm:text-sm uppercase tracking-wider px-7 py-4 rounded-full shadow-sm transition-all flex items-center gap-2"
                 >
                   <Sparkles className="w-4 h-4 text-rose-deep" />
                   DESCUBRIR OFERTAS
-                </a>
+                </Link>
               </div>
 
               {/* Mandatory Hero Banner Message + Shipping Estimate Banner */}
